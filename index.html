@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Đêm Trăng Của Chúng Mình 🌕</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Particle Layer -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- White Flash Transition Overlay -->
+    <div id="flash-overlay"></div>
+
+    <!-- Audio Control -->
+    <button id="audio-btn" onclick="toggleAudio()">
+        <i id="audio-icon" class="fa-solid fa-volume-high"></i>
+        <span id="audio-label">Bật nhạc</span>
+    </button>
+
+    <!-- ================= SCENE 1: ĐÊM TRĂNG ================= -->
+    <section id="scene-1" class="scene active">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        
+        <div class="moon-wrapper" onclick="goToScene(2)">
+            <div class="giant-moon"></div>
+        </div>
+
+        <div class="story-text serif" id="scene1-text"></div>
+
+        <button class="cinematic-btn" id="scene1-btn" style="opacity: 0;" onclick="goToScene(2)">
+            <span>Đi tìm em nhé 🌙</span>
+        </button>
+    </section>
+
+    <!-- ================= SCENE 2: CON ĐƯỜNG ĐÈN LỒNG ================= -->
+    <section id="scene-2" class="scene">
+        <div class="street-container">
+            <h2 class="serif" style="color: var(--text-gold); font-size: 26px; margin-bottom: 12px;">Phố Đèn Lồng</h2>
+            
+            <div class="chibi-couple">
+                <div class="chibi-avatar">👦🏻</div>
+                <i class="fa-solid fa-heart fa-beat" style="color: #f43f5e; font-size: 13px;"></i>
+                <div class="chibi-avatar">👧🏻</div>
+            </div>
+
+            <p style="font-size: 14px; font-style: italic; color: #94a3b8; margin-bottom: 20px;">
+                Chạm vào từng chiếc đèn lồng trên phố nhé...
+            </p>
+
+            <div class="lantern-path">
+                <div class="lantern-node" onclick="openLantern(1)">
+                    <div class="lantern-icon">🏮</div>
+                    <span class="lantern-label">1. Kỷ niệm</span>
+                </div>
+
+                <div class="lantern-node" onclick="openLantern(2)">
+                    <div class="lantern-icon">🏮</div>
+                    <span class="lantern-label">2. Nỗi nhớ</span>
+                </div>
+
+                <div class="lantern-node" onclick="openLantern(3)">
+                    <div class="lantern-icon">🏮</div>
+                    <span class="lantern-label">3. Lời cảm ơn</span>
+                </div>
+
+                <div class="lantern-node" onclick="openLantern(4)">
+                    <div class="lantern-icon" style="filter: drop-shadow(0 0 15px #fef08a);">🏮</div>
+                    <span class="lantern-label">4. Cuối phố</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal tương tác cho Scene 2 & 3 -->
+    <div id="story-modal" class="story-modal">
+        <div class="modal-card">
+            <h3 id="modal-title" class="serif" style="color: var(--text-gold); font-size: 22px; margin-bottom: 12px;"></h3>
+            <p id="modal-text" style="font-size: 14px; line-height: 1.6; color: #f1f5f9; margin-bottom: 16px;"></p>
+            <div id="modal-gallery" class="modal-gallery" style="display: none;"></div>
+            <button class="cinematic-btn" style="margin-top: 10px; padding: 10px 24px; font-size: 13px;" id="modal-btn" onclick="closeModal()">
+                <span>Tiếp tục</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= SCENE 3: TIỆM BÁNH TRUNG THU ================= -->
+    <section id="scene-3" class="scene">
+        <h2 class="serif bakery-title">Tiệm Bánh Trung Thu</h2>
+        <p style="font-size: 13px; color: #94a3b8; max-width: 320px;">
+            Mỗi chiếc bánh gói trọn một điều anh muốn nói. Hãy mở đủ 4 chiếc bánh trước nhé.
+        </p>
+
+        <div class="cake-grid">
+            <div class="cake-item" id="cake-1" onclick="openCake(1)">
+                <div class="cake-icon">🥮</div>
+                <div class="cake-name">Bánh Nhớ</div>
+            </div>
+            <div class="cake-item" id="cake-2" onclick="openCake(2)">
+                <div class="cake-icon">🥮</div>
+                <div class="cake-name">Bánh Thương</div>
+            </div>
+            <div class="cake-item" id="cake-3" onclick="openCake(3)">
+                <div class="cake-icon">🥮</div>
+                <div class="cake-name">Bánh Cảm Ơn</div>
+            </div>
+            <div class="cake-item" id="cake-4" onclick="openCake(4)">
+                <div class="cake-icon">🥮</div>
+                <div class="cake-name">Bánh Xin Lỗi</div>
+            </div>
+            <div class="cake-item special" id="cake-5" onclick="openCake(5)">
+                <div class="cake-icon" id="cake-5-icon">🔒</div>
+                <div class="cake-name" id="cake-5-title">Bánh Điều Ước (Đang Khóa)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SCENE 4: MÓN QUÀ CUỐI CÙNG ================= -->
+    <section id="scene-4" class="scene">
+        <div class="serif" style="font-size: 26px; color: var(--text-gold); margin-bottom: 8px;">Đêm Trăng Trọn Vẹn</div>
+        
+        <div class="typewriter-text serif" id="final-typewriter"></div>
+
+        <div class="final-box-wrapper" id="gift-wrapper" onclick="openGift()">
+            <div class="gift-box-icon">🎁</div>
+            <div style="font-size: 14px; color: var(--text-gold); margin-top: 8px;">Chạm để mở món quà</div>
+        </div>
+
+        <div class="final-card" id="final-card">
+            <img src="" id="final-photo-img" class="final-photo" alt="Kỷ niệm đôi ta" />
+            <h3 class="serif" style="color: var(--text-gold); font-size: 22px; margin-bottom: 8px;" id="final-to-name"></h3>
+            <p id="final-custom-msg" style="font-size: 14px; line-height: 1.7; color: #f1f5f9; margin-bottom: 16px;"></p>
+            <div style="font-size: 16px; color: var(--text-gold); font-weight: 600;" class="serif">
+                Hẹn em một mùa trăng khác 🌕❤️
+            </div>
+            <div style="font-size: 12px; color: #94a3b8; margin-top: 8px;" id="final-sender-name"></div>
+        </div>
+    </section>
+
+    <!-- Link JS -->
+    <script src="script.js"></script>
+</body>
+</html>
